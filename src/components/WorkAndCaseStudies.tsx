@@ -296,7 +296,7 @@ export const WorkAndCaseStudies = () => {
           </h2>
         </div>
 
-        {/* Mobile View: Premium single-column layout (md:hidden) */}
+        {/* Mobile View: single column (md:hidden) */}
         <div className="flex flex-col gap-5 sm:gap-6 md:hidden">
           {caseStudies.map((study, i) => (
             <a
@@ -306,7 +306,7 @@ export const WorkAndCaseStudies = () => {
               }}
               href={`${paths.caseStudies}#${study.slug}`}
               data-cursor="interactable"
-              className="group relative block w-full aspect-[4/5] min-h-[420px] overflow-hidden rounded-lg border border-white-primary/15 bg-black-secondary shadow-[0_20px_50px_rgba(0,0,0,0.6)] outline-none transition-transform duration-200 active:scale-[0.99] focus-visible:border-gold-primary"
+              className="group relative block w-full aspect-[4/3] overflow-hidden bg-black-secondary outline-none transition-transform duration-200 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-gold-primary"
             >
               <img
                 src={study.image}
@@ -315,37 +315,19 @@ export const WorkAndCaseStudies = () => {
                 height={study.imageHeight}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
-              {/* Subtle top scrim for category tag legibility */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black-deep/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black-deep/90 to-transparent"
               />
-              {/* Strong, smooth bottom-to-top black gradient covering lower ~52% for text contrast */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-gradient-to-t from-black-deep from-15% via-black-deep/90 via-60% to-transparent"
-              />
-              <div className="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary">
-                  {study.category}
-                </span>
+              <div className="relative z-10 flex h-full flex-col justify-between p-5">
+                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary">{study.category}</span>
                 <div>
                   <h3 className="mb-2 font-display normal-case tracking-normal text-[22px] sm:text-[26px] leading-tight text-white-primary transition-colors duration-300 group-hover:text-gold-primary">
                     {study.title}
                   </h3>
-                  <p className="mb-3 font-sans text-[13px] sm:text-[14px] font-light leading-relaxed text-grey-secondary">
-                    {study.shortDesc || study.desc}
-                  </p>
-                  <div className="flex items-center justify-between gap-2 border-t border-white-primary/15 pt-3">
-                    <span className="truncate font-sans text-[10px] uppercase tracking-wider text-grey-secondary">
-                      {study.tags.slice(0, 2).join(' · ')}
-                    </span>
-                    <span className="whitespace-nowrap font-sans text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gold-primary transition-transform duration-300 group-hover:translate-x-1">
-                      Explore case study →
-                    </span>
-                  </div>
+                  <p className="truncate font-sans text-[10px] uppercase tracking-wider text-grey-secondary">{study.tags.slice(0, 2).join(' · ')}</p>
                 </div>
               </div>
             </a>
@@ -366,7 +348,7 @@ export const WorkAndCaseStudies = () => {
               }}
               href={`${paths.caseStudies}#${study.slug}`}
               data-cursor="interactable"
-              className="group absolute left-1/2 top-1/2 block overflow-hidden rounded-lg border border-white-primary/15 bg-black-secondary shadow-[0_30px_80px_rgba(0,0,0,0.65)] outline-none will-change-transform focus-visible:border-gold-primary"
+              className="group absolute left-1/2 top-1/2 block overflow-hidden bg-black-secondary shadow-[0_30px_80px_rgba(0,0,0,0.5)] outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-gold-primary"
             >
               <img
                 src={study.image}
@@ -375,48 +357,36 @@ export const WorkAndCaseStudies = () => {
                 height={study.imageHeight}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
-              {/* Subtle top scrim for category tag legibility */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black-deep/60 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black-deep/90 to-transparent"
               />
-              {/* Strong, smooth bottom-to-top black gradient covering the lower ~48% for text contrast */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black-deep from-15% via-black-deep/85 via-60% to-transparent"
-              />
-              <div className="relative z-10 flex h-full flex-col justify-between p-4 md:p-6">
-                <span className="font-sans text-[10px] uppercase tracking-[0.25em] text-gold-primary font-semibold">
-                  {study.category}
-                </span>
+              <div className="relative z-10 flex h-full flex-col justify-between p-5 md:p-7">
+                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary">{study.category}</span>
                 <div>
                   <h3 className="mb-2 font-display normal-case tracking-normal text-lg leading-tight text-white-primary transition-colors duration-500 group-hover:text-gold-primary md:text-2xl">
                     {study.title}
                   </h3>
-                  <p className="mb-3 line-clamp-1 font-sans text-xs md:text-sm font-light leading-normal text-grey-secondary">
-                    {study.shortDesc || study.desc}
-                  </p>
-                  <div className="border-t border-white-primary/15 pt-3">
-                    <span className="block truncate font-sans text-[10px] uppercase tracking-wider text-grey-secondary">
-                      {study.tags.slice(0, 2).join(' · ')}
-                    </span>
-                  </div>
+                  <p className="truncate font-sans text-[10px] uppercase tracking-wider text-grey-secondary">{study.tags.slice(0, 2).join(' · ')}</p>
                 </div>
               </div>
             </a>
           ))}
         </div>
 
-        <div ref={footRef} className="mt-8 md:mt-10 flex flex-col items-center text-center">
+        <div ref={footRef} className="mt-8 md:mt-10 flex flex-col items-start">
           <a
             data-reveal
             href={paths.caseStudies}
             data-cursor="interactable"
-            className="w-full max-w-[320px] sm:w-auto inline-flex items-center justify-center rounded-sm border border-gold-primary bg-transparent px-8 sm:px-10 py-4 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary outline-none transition-colors duration-300 ease-out hover:bg-gold-primary hover:text-black-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep active:bg-gold-primary active:text-black-deep motion-reduce:transition-none"
+            className="group inline-block font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
           >
-            View all case studies
+            <span className="relative inline-block pb-1">
+              View all case studies
+              <span className="absolute left-0 bottom-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
+            </span>
           </a>
         </div>
       </div>

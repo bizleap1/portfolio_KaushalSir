@@ -39,7 +39,7 @@ export const faq: FaqItem[] = [
     q: 'Which businesses and ventures is Kaushal Banginwar involved in?',
     a:
       `Bizleap (digital marketing agency), Banginwar Marketing (agriculture retail business), AAI (AI software and products), ` +
-      `Aswaad by Vijaye (restaurant venture) and a Modicare franchise network of ${facts.networkMembers.toLocaleString('en-US')}+ members that he started at age ${facts.networkStartAge}.`,
+      `Aswaad by Vijaye (restaurant venture), Drip!n (café venture) and a Modicare franchise network of ${facts.networkMembers.toLocaleString('en-US')}+ members that he started at age ${facts.networkStartAge}.`,
   },
   {
     q: 'Where has Kaushal Banginwar spoken?',

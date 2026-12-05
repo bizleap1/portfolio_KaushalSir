@@ -76,7 +76,7 @@ d.rectangle((64, 190, 64 + 96, 194), fill=GOLD)
 
 d.text((64, 222), "KAUSHAL", font=font(True, 108), fill=WHITE)
 d.text((64, 336), "BANGINWAR", font=font(True, 108), fill=WHITE)
-d.text((66, 482), "Founder & CEO, Bizleap", font=font(True, 38), fill=GOLD_LIGHT)
+d.text((66, 482), "Co-Founder & CTO, Bizleap", font=font(True, 38), fill=GOLD_LIGHT)
 d.text((66, 534), "Digital Marketing & Technology Agency  |  Nagpur, India", font=font(False, 24), fill=GREY)
 
 og.save(PUBLIC / "og-image.jpg", quality=86, optimize=True, progressive=True)

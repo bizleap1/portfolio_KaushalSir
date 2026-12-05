@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ventures } from '../data/ventures.ts';
@@ -7,47 +7,35 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const Ventures = () => {
   const containerRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (!containerRef.current || !cardsRef.current) return;
+    if (!containerRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      // Title animation
       gsap.fromTo(
-        '.venture-title-anim',
-        { opacity: 0, y: 150, rotationZ: 10, scale: 0.8 },
+        '.venture-head',
+        { opacity: 0, y: 28 },
         {
           opacity: 1,
           y: 0,
-          rotationZ: 0,
-          scale: 1,
-          stagger: 0.05,
           duration: 0.8,
-          ease: 'expo.out',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 95%',
-          },
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: containerRef.current, start: 'top 80%', once: true },
         }
       );
-
-      // Cards animation
       gsap.fromTo(
-        cardsRef.current!.children,
-        { opacity: 0, y: 100, rotationX: 15, scale: 0.9, transformPerspective: 1000 },
+        '.venture-panel',
+        { opacity: 0, y: 40 },
         {
           opacity: 1,
           y: 0,
-          rotationX: 0,
-          scale: 1,
-          stagger: 0.05,
-          duration: 0.8,
-          ease: 'expo.out',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 95%',
-          },
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.venture-row', start: 'top 88%', once: true },
         }
       );
     }, containerRef);
@@ -56,63 +44,91 @@ export const Ventures = () => {
   }, []);
 
   return (
-    <section ref={containerRef} id="ventures" className="py-32 px-6 md:px-16 bg-black-deep relative overflow-hidden scroll-mt-16 md:scroll-mt-[72px]">
-      <div className="max-w-[1920px] mx-auto flex flex-col items-center">
-        
-        <div className="flex flex-col items-center text-center mb-24 w-full">
-          <div className="overflow-hidden pb-2">
-            <span className="venture-title-anim font-sans text-gold-primary text-xl font-light mb-8 inline-block origin-bottom">
-              <span className="text-white-primary uppercase text-xs tracking-[0.3em]">Ventures</span>
-            </span>
-          </div>
-          <div className="overflow-hidden pb-4">
-            <h2 className="venture-title-anim font-display text-5xl md:text-7xl xl:text-[90px] text-white-primary tracking-wide uppercase leading-none origin-bottom inline-block">
-              Current <span className="text-gold-primary">Ecosystem</span>
-            </h2>
-          </div>
+    <section
+      ref={containerRef}
+      id="ventures"
+      className="relative overflow-hidden bg-black-deep px-6 md:px-16 pt-4 md:pt-8 pb-20 md:pb-28 scroll-mt-16 md:scroll-mt-[72px]"
+    >
+      <div className="mx-auto max-w-[1920px]">
+        <div className="mb-10 md:mb-14 flex flex-col">
+          <span className="venture-head mb-4 sm:mb-6 font-sans text-xs uppercase tracking-[0.3em] text-white-primary">
+            Ventures
+          </span>
+          <h2 className="venture-head font-display text-5xl md:text-7xl xl:text-[90px] uppercase leading-none tracking-wide text-white-primary">
+            Current <span className="text-gold-primary">Ecosystem</span>
+          </h2>
         </div>
 
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 w-full max-w-7xl mx-auto perspective-1000 auto-rows-[minmax(300px,auto)]">
+        {/* Panels: one is open, the others fold to a slim strip. Hover or focus opens another. */}
+        <div className="venture-row flex flex-col gap-4 md:h-[560px] md:flex-row md:gap-3">
           {ventures.map((venture, index) => {
-            
-            // Bento Grid Layout Logic
-            let layoutClasses = "";
-            if (index === 0) layoutClasses = "md:col-span-2 lg:col-span-2 lg:row-span-2"; // Hero Card
-            else if (index === 1) layoutClasses = "md:col-span-1 lg:col-span-1"; 
-            else if (index === 2) layoutClasses = "md:col-span-1 lg:col-span-1"; 
-            else if (index === 3) layoutClasses = "md:col-span-1 lg:col-span-1"; 
-            else if (index === 4) layoutClasses = "md:col-span-1 lg:col-span-2"; // Bottom Wide Card
-
+            const open = index === active;
             return (
-              <div key={venture.id} className={`group relative bg-black-secondary border border-white-primary/10 p-8 md:p-12 hover:border-gold-primary/50 transition-all duration-700 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(196,145,0,0.1)] flex flex-col justify-between overflow-hidden ${layoutClasses}`}>
-                
-                {/* Background Image */}
-                <div className="absolute inset-0 z-0 bg-black-deep">
-                  <img src={venture.image} alt={`${venture.title} – ${venture.type}`} width={venture.imageWidth} height={venture.imageHeight} loading="lazy" decoding="async" className="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-110 transition-all duration-1000 ease-out mix-blend-luminosity group-hover:mix-blend-normal" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black-deep/90 via-black-deep/40 to-transparent transition-opacity duration-700 group-hover:opacity-40"></div>
-                </div>
+              <article
+                key={venture.id}
+                tabIndex={0}
+                onMouseEnter={() => setActive(index)}
+                onFocus={() => setActive(index)}
+                style={{ flexGrow: open ? 4.6 : 1 }}
+                className="venture-panel group relative min-h-[260px] overflow-hidden border border-white-primary/10 bg-[#0b0b0b] outline-none transition-[flex-grow] duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-gold-primary md:basis-0 md:min-h-0"
+              >
+                {venture.image ? (
+                  <>
+                    <img
+                      src={venture.image}
+                      alt={`${venture.title} – ${venture.type}`}
+                      width={venture.imageWidth}
+                      height={venture.imageHeight}
+                      style={{ objectPosition: venture.imagePosition }}
+                      loading="lazy"
+                      decoding="async"
+                      className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${open ? 'opacity-100 grayscale-0' : venture.imageIsGraphic ? 'md:opacity-0' : 'md:opacity-50 md:grayscale'}`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          'linear-gradient(to top, rgba(5,5,5,0.97) 0%, rgba(5,5,5,0.9) 26%, rgba(5,5,5,0.55) 48%, rgba(5,5,5,0.12) 70%, transparent 85%)',
+                      }}
+                    />
+                  </>
+                ) : null}
 
-                <div className="relative z-10 transform transition-transform duration-700 group-hover:translate-y-[-4px]">
-                  <span className="font-sans text-[10px] md:text-xs text-gold-primary uppercase tracking-widest mb-6 inline-block transform transition-transform duration-500 group-hover:translate-x-2">
-                    {venture.type}
-                  </span>
-                  
-                  <h3 className={`font-display text-white-primary mb-6 leading-none group-hover:text-gold-primary transition-colors duration-500 ${index === 0 ? 'text-5xl md:text-7xl lg:text-[80px]' : 'text-3xl md:text-4xl'}`}>
+                {/* Gold hairline on the open panel */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-0 h-px bg-gold-primary transition-all duration-[800ms] ease-out ${open ? 'w-full' : 'w-0'}`}
+                />
+
+                <span className="absolute left-6 top-6 font-sans text-[13px] text-grey-secondary">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                {/* Folded strip: the name written upright (desktop only) */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute bottom-7 left-6 hidden font-sans text-xl font-semibold tracking-tight text-white-primary transition-opacity duration-500 md:block [writing-mode:vertical-rl] rotate-180 ${open ? 'opacity-0' : 'opacity-100'}`}
+                >
+                  {venture.title}
+                </span>
+
+                {/* Open content (always in the HTML; faded out when folded on desktop) */}
+                <div
+                  className={`absolute inset-x-6 bottom-6 md:inset-x-9 md:bottom-9 transition-opacity duration-500 ${open ? 'md:opacity-100 md:delay-200' : 'md:opacity-0 md:pointer-events-none'}`}
+                >
+                  <p className="mb-4 font-sans text-[11px] uppercase tracking-[0.25em] text-gold-primary">{venture.type}</p>
+                  <h3 className={`font-display text-4xl leading-none text-white-primary md:text-6xl xl:text-[72px] ${venture.titleIsLogo ? 'sr-only' : 'mb-4'}`}>
                     {venture.title}
                   </h3>
-                </div>
-                
-                <div className={`relative z-10 mt-auto transform transition-transform duration-700 group-hover:translate-y-[-4px] ${index === 0 ? 'max-w-xl' : ''}`}>
-                  <p className={`font-sans text-white-primary leading-relaxed font-light opacity-90 group-hover:opacity-100 transition-opacity duration-500 ${index === 0 ? 'text-base md:text-lg' : 'text-sm'}`}>
+                  <p style={{ textShadow: '0 1px 12px rgba(0,0,0,0.6)' }} className="max-w-md font-sans text-sm md:text-[17px] font-light leading-relaxed text-white-primary/90">
                     {venture.desc}
                   </p>
                 </div>
-
-              </div>
+              </article>
             );
           })}
         </div>
-
       </div>
     </section>
   );

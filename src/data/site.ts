@@ -15,16 +15,16 @@ export const person = {
   name: 'Kaushal Banginwar',
   givenName: 'Kaushal',
   familyName: 'Banginwar',
-  jobTitle: 'Founder & CEO',
+  jobTitle: 'Co-Founder & CTO',
   /** for use mid-sentence */
-  jobTitleInline: 'founder & CEO',
+  jobTitleInline: 'co-founder & CTO',
   company: 'Bizleap',
   city: 'Nagpur',
   region: 'Maharashtra',
   country: 'India',
   countryCode: 'IN',
   /** one-line definition used in meta descriptions and structured data */
-  tagline: 'Founder & CEO of Bizleap, a digital marketing and technology agency in Nagpur',
+  tagline: 'Co-Founder & CTO of Bizleap, a digital marketing and technology agency in Nagpur',
   education: {
     school: 'Amity Global Business School, Pune',
     degree: 'BBA',
@@ -84,10 +84,10 @@ export const knowsAbout = [
 /** Short factual summary reused across the site, meta description and llms.txt. */
 export const summary = {
   short:
-    `Kaushal Banginwar is the founder & CEO of Bizleap, a digital marketing and technology agency in Nagpur. ` +
+    `Kaushal Banginwar is the co-founder & CTO of Bizleap, a digital marketing and technology agency in Nagpur. ` +
     `Case studies, speaking and ventures.`,
   long:
-    `Kaushal Banginwar is an entrepreneur from Nagpur, Maharashtra, India, and the founder & CEO of Bizleap, ` +
+    `Kaushal Banginwar is an entrepreneur from Nagpur, Maharashtra, India, and the co-founder & CTO of Bizleap, ` +
     `a full-service digital marketing and technology agency. He began in network marketing at ${facts.networkStartAge}, ` +
     `founded Bizleap in ${facts.foundedYear}, and now leads a team of ${facts.teamSize}+ professionals who have worked with ` +
     `${facts.brands}+ brands across ${facts.states.length} Indian states. He is also a public speaker at ${facts.institutionsSpoken}+ ` +

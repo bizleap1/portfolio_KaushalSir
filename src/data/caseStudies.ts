@@ -29,8 +29,8 @@ export const caseStudies: CaseStudy[] = [
     shortDesc: 'Corporate-focused messaging targeting B2B decision-makers.',
     tags: ['B2B', 'LinkedIn', 'Thought Leadership'],
     image: '/case_study_solar.webp',
-    imageWidth: 1024,
-    imageHeight: 1024,
+    imageWidth: 2400,
+    imageHeight: 1600,
   },
   {
     id: 2,
@@ -41,8 +41,8 @@ export const caseStudies: CaseStudy[] = [
     shortDesc: 'Educational video storytelling and value-driven patient trust.',
     tags: ['Video Marketing', 'Storytelling', 'Trust Building'],
     image: '/case_study_dental.webp',
-    imageWidth: 1024,
-    imageHeight: 1024,
+    imageWidth: 2048,
+    imageHeight: 1366,
   },
   {
     id: 3,
@@ -53,8 +53,8 @@ export const caseStudies: CaseStudy[] = [
     shortDesc: 'SEO-driven content integrated with direct booking funnels.',
     tags: ['SEO', 'Conversion', 'Booking Funnels'],
     image: '/case_study_resort.webp',
-    imageWidth: 1024,
-    imageHeight: 1024,
+    imageWidth: 1200,
+    imageHeight: 900,
   },
   {
     id: 4,
@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
     shortDesc: 'Targeted social media lead generation for Nexa dealership.',
     tags: ['Social Media', 'Lead Gen', 'Content Strategy'],
     image: '/case_study_auto.webp',
-    imageWidth: 1024,
-    imageHeight: 1024,
+    imageWidth: 1200,
+    imageHeight: 800,
   },
 ];

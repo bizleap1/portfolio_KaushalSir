@@ -30,7 +30,7 @@ export const routes: Route[] = [
   {
     kind: 'home',
     path: paths.home,
-    title: `${person.name} – Founder, ${person.company} | Digital Marketing ${person.city}`,
+    title: `${person.name} – Co-Founder & CTO, ${person.company} | ${person.city}`,
     description: summary.short,
     ogType: 'website',
     indexable: true,
@@ -41,9 +41,9 @@ export const routes: Route[] = [
   {
     kind: 'about',
     path: paths.about,
-    title: `About ${person.name} – Founder & CEO of ${person.company}`,
+    title: `About ${person.name} – Co-Founder & CTO of ${person.company}`,
     description:
-      `Who is ${person.name}? Founder & CEO of ${person.company}, a ${person.city} digital marketing agency with a ` +
+      `Who is ${person.name}? Co-Founder & CTO of ${person.company}, a ${person.city} digital marketing agency with a ` +
       `${facts.teamSize}+ team and ${facts.brands}+ brands. Journey, ventures and FAQ.`,
     ogType: 'profile',
     indexable: true,

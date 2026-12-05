@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { speakingPhoto } from '../data/events.ts';
+import { events, speakingPhoto } from '../data/events.ts';
 import { facts, paths } from '../data/site.ts';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -123,10 +123,10 @@ export const Events = () => {
     >
       <div className="max-w-[1920px] mx-auto w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
-          
+
           {/* Left Column (55%): Large editorial heading, introduction, speaking themes, CTA */}
           <div className="lg:col-span-7 flex flex-col">
-            
+
             {/* Eyebrow */}
             <div ref={eyebrowRef} className="mb-4 sm:mb-5">
               <span className="font-sans text-xs uppercase tracking-[0.3em] text-gold-primary font-medium block">
@@ -172,12 +172,9 @@ export const Events = () => {
               <strong className="text-white-primary font-medium">Raisoni Group</strong>. His sessions translate real agency execution and AI marketing strategies into actionable playbooks for student founders.
             </p>
 
-            {/* Mobile-Only Photograph (Heading & Intro first, then Photo, then Themes & CTA) */}
-            <div
-              ref={mobileImageWrapRef}
-              className="block lg:hidden my-4 sm:my-6 overflow-hidden rounded-lg border border-white-primary/15 bg-black-secondary shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
-            >
-              <div className="relative aspect-[4/5] min-h-[360px] sm:min-h-[420px] w-full overflow-hidden">
+            {/* Mobile-only photograph (heading and intro first, then photo, then themes and link) */}
+            <figure ref={mobileImageWrapRef} className="block lg:hidden my-4 sm:my-6 m-0">
+              <div className="relative aspect-[4/5] min-h-[360px] sm:min-h-[420px] w-full overflow-hidden bg-black-secondary">
                 <img
                   src={speakingPhoto.src}
                   alt={speakingPhoto.alt}
@@ -187,102 +184,73 @@ export const Events = () => {
                   decoding="async"
                   className="w-full h-full object-cover object-[center_20%] brightness-[1.06] contrast-[1.05]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black-deep/85 via-black-deep/30 to-transparent"
-                />
-                <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between border-t border-white-primary/15 pt-2.5">
-                  <span className="font-sans text-[11px] uppercase tracking-wider text-white-primary font-medium">
-                    Keynote Speaker
-                  </span>
-                  <span className="font-sans text-[10px] uppercase tracking-widest text-gold-primary">
-                    {facts.institutionsSpoken}+ Institutions
-                  </span>
-                </div>
               </div>
+              <figcaption className="mt-3 font-sans text-[11px] uppercase tracking-wider text-grey-secondary">
+                Keynote Speaker · {facts.institutionsSpoken}+ Institutions
+              </figcaption>
+            </figure>
+
+            {/* Talks: where he has spoken, the topic and his role */}
+            <div ref={topicsRef} className="mb-8 sm:mb-10 border-t border-white-primary/15">
+              {events.map((event) => (
+                <a
+                  key={event.id}
+                  href={paths.speaking}
+                  data-cursor="interactable"
+                  className="group relative flex items-center justify-between gap-6 py-5 sm:py-6 border-b border-white-primary/15 outline-none focus-visible:ring-2 focus-visible:ring-gold-primary"
+                >
+                  <div>
+                    <h3 className="font-sans text-lg sm:text-2xl font-semibold tracking-tight text-white-primary mb-1 transition-colors duration-300 group-hover:text-gold-primary">
+                      {event.title}
+                    </h3>
+                    <p className="font-sans text-sm sm:text-[15px] text-grey-secondary">{event.topic}</p>
+                  </div>
+                  <span className="shrink-0 text-right font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-grey-secondary transition-colors duration-300 group-hover:text-white-primary">
+                    {event.role}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 -bottom-px h-px w-0 bg-gold-primary transition-all duration-500 ease-out group-hover:w-full"
+                  />
+                </a>
+              ))}
             </div>
 
-            {/* Core Speaking Themes with High-Contrast Light Grey Descriptions */}
-            <div ref={topicsRef} className="mb-8 sm:mb-10 pt-4 border-t border-white-primary/15">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-6">
-                <div>
-                  <span className="block font-sans text-[11px] uppercase tracking-widest text-gold-primary font-semibold mb-1.5">
-                    Theme 01
-                  </span>
-                  <h3 className="font-sans text-base sm:text-lg font-semibold text-white-primary mb-1">
-                    Agency Scaling
-                  </h3>
-                  <p className="font-sans text-sm text-grey-secondary leading-relaxed font-normal">
-                    From solo founder to building a {facts.teamSize}+ member digital team
-                  </p>
-                </div>
-                <div>
-                  <span className="block font-sans text-[11px] uppercase tracking-widest text-gold-primary font-semibold mb-1.5">
-                    Theme 02
-                  </span>
-                  <h3 className="font-sans text-base sm:text-lg font-semibold text-white-primary mb-1">
-                    AI in Marketing
-                  </h3>
-                  <p className="font-sans text-sm text-grey-secondary leading-relaxed font-normal">
-                    Real-world AI toolsets and workflows for modern growth teams
-                  </p>
-                </div>
-                <div>
-                  <span className="block font-sans text-[11px] uppercase tracking-widest text-gold-primary font-semibold mb-1.5">
-                    Theme 03
-                  </span>
-                  <h3 className="font-sans text-base sm:text-lg font-semibold text-white-primary mb-1">
-                    Youth Leadership
-                  </h3>
-                  <p className="font-sans text-sm text-grey-secondary leading-relaxed font-normal">
-                    Execution over theory: building scalable ventures from campus
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Button */}
+            {/* Link to the full speaking page */}
             <div ref={ctaRef}>
               <a
                 href={paths.speaking}
                 data-cursor="interactable"
-                className="w-full max-w-[280px] sm:w-auto inline-flex items-center justify-center rounded-sm border border-gold-primary bg-transparent px-10 py-4 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary outline-none transition-colors duration-300 ease-out hover:bg-gold-primary hover:text-black-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep active:bg-gold-primary active:text-black-deep motion-reduce:transition-none"
+                className="group inline-block font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary py-3 outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
               >
-                Explore Speaking
+                <span className="relative inline-block pb-1">
+                  Explore Speaking
+                  <span className="absolute left-0 bottom-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
+                </span>
               </a>
             </div>
 
           </div>
 
-          {/* Right Column (45%): Desktop Photography with upper-body crop focus, brightness boost and light parallax */}
+          {/* Right Column (45%): desktop photograph with light parallax */}
           <div className="hidden lg:block lg:col-span-5">
-            <div
-              ref={desktopImageWrapRef}
-              className="group relative w-full aspect-[4/5] max-h-[620px] overflow-hidden rounded-lg border border-white-primary/15 bg-black-secondary shadow-[0_30px_70px_rgba(0,0,0,0.65)]"
-            >
-              <img
-                ref={desktopImageRef}
-                src={speakingPhoto.src}
-                alt={speakingPhoto.alt}
-                width={speakingPhoto.width}
-                height={speakingPhoto.height}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-[112%] -mt-[6%] object-cover object-[center_20%] brightness-[1.06] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-105 will-change-transform"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black-deep/85 via-black-deep/30 to-transparent"
-              />
-              <div className="absolute bottom-5 left-6 right-6 z-10 flex items-center justify-between border-t border-white-primary/15 pt-3">
-                <span className="font-sans text-[11px] uppercase tracking-wider text-white-primary font-medium">
-                  Keynote Speaker
-                </span>
-                <span className="font-sans text-[10px] uppercase tracking-widest text-gold-primary">
-                  {facts.institutionsSpoken}+ Institutions
-                </span>
+            <figure ref={desktopImageWrapRef} className="m-0">
+              <div className="group relative w-full aspect-[4/5] max-h-[620px] overflow-hidden bg-black-secondary">
+                <img
+                  ref={desktopImageRef}
+                  src={speakingPhoto.src}
+                  alt={speakingPhoto.alt}
+                  width={speakingPhoto.width}
+                  height={speakingPhoto.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-[112%] -mt-[6%] object-cover object-[center_20%] brightness-[1.06] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
+                />
               </div>
-            </div>
+              <figcaption className="mt-3.5 font-sans text-[11px] uppercase tracking-wider text-grey-secondary">
+                Keynote Speaker · {facts.institutionsSpoken}+ Institutions
+              </figcaption>
+            </figure>
           </div>
 
         </div>

@@ -36,19 +36,19 @@ export const Contact = () => {
   }, []);
 
   return (
-    <section ref={containerRef} id="contact" className="pt-32 pb-48 px-6 md:px-12 bg-black-deep relative overflow-hidden scroll-mt-16 md:scroll-mt-[72px]">
+    <section ref={containerRef} id="contact" className="pt-8 md:pt-12 pb-28 md:pb-36 px-6 md:px-12 bg-black-deep relative overflow-hidden scroll-mt-16 md:scroll-mt-[72px]">
       <div className="max-w-[1920px] mx-auto">
-        
+
         <div className="flex flex-col mb-6">
           <div className="overflow-hidden pb-2">
-            <span className="contact-title-anim font-sans text-gold-primary text-xl font-light inline-block origin-bottom">
-              <span className="text-white-primary uppercase text-xs tracking-[0.3em]">Let's Connect</span>
+            <span className="contact-title-anim inline-block origin-bottom font-sans text-xs font-medium uppercase tracking-[0.3em] text-gold-primary">
+              Let's Connect
             </span>
           </div>
         </div>
 
         {/* Large Typography */}
-        <div className="mb-24 flex flex-col gap-1 lg:gap-2">
+        <div className="mb-14 md:mb-20 flex flex-col gap-1 lg:gap-2">
           <div className="overflow-hidden pb-2">
             <h2 className="contact-title-anim font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white-primary uppercase tracking-tight leading-none origin-bottom inline-block">
               Let's Build Something
@@ -62,21 +62,22 @@ export const Contact = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-          
+
           {/* Left Column */}
           <div className="flex flex-col items-start justify-start h-full py-2">
-            <p className="font-sans text-sm md:text-base text-white-primary mb-12 md:mb-16 leading-relaxed">
-              Ready to elevate your digital presence? We partner with ambitious brands to create experiences that drive real business growth.
+            <p className="font-sans text-base md:text-lg font-light text-grey-secondary mb-10 md:mb-12 leading-relaxed max-w-md">
+              A brand to grow, a website to build, or a session for your students? Tell me what you are working on and I will get back to you.
             </p>
-            
-            <a href={`mailto:${email}`} className="group relative px-8 py-5 bg-gold-primary text-black-deep font-sans text-xs font-bold uppercase tracking-widest overflow-hidden" data-cursor="interactable">
-              <span className="relative z-10 flex items-center gap-3">
-                Start A Project
-                <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
+
+            <a
+              href={`mailto:${email}`}
+              data-cursor="interactable"
+              className="group inline-block py-3 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
+            >
+              <span className="relative inline-block pb-1">
+                Start a project
+                <span className="absolute bottom-0 left-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
               </span>
-              <div className="absolute inset-0 bg-white-primary transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[0.76,0,0.24,1]" />
             </a>
           </div>
 
@@ -90,14 +91,14 @@ export const Contact = () => {
                 { label: 'LinkedIn', value: 'Kaushal Banginwar', link: social.linkedin },
                 { label: 'Bizleap', value: 'bizleap.in', link: social.bizleap },
               ].map((item, i) => (
-                <a 
-                  key={i} 
-                  href={item.link} 
+                <a
+                  key={i}
+                  href={item.link}
                   {...(item.link.startsWith('http') ? { rel: 'me noopener' } : {})}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between py-6 lg:py-8 border-b border-grey-secondary/20 hover:border-gold-primary transition-colors duration-500" 
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between py-6 lg:py-8 border-b border-grey-secondary/20 hover:border-gold-primary transition-colors duration-500"
                   data-cursor="interactable"
                 >
-                  <span className="font-sans text-[10px] md:text-xs text-grey-muted uppercase tracking-[0.3em] mb-2 sm:mb-0 group-hover:text-gold-primary transition-colors duration-500">
+                  <span className="font-sans text-[10px] md:text-xs text-grey-secondary uppercase tracking-[0.3em] mb-2 sm:mb-0 group-hover:text-gold-primary transition-colors duration-500">
                     {item.label}
                   </span>
                   <div className="flex items-center gap-4">

@@ -28,7 +28,7 @@ export const events: SpeakingEvent[] = [
     title: 'Raisoni Group of Institutions',
     role: 'Panelist',
     topic: 'Youth Leadership & Business Execution',
-    desc: `Shared personal journey from a ${facts.networkStartAge}-year-old networker to leading a ${facts.teamSize}+ person agency, emphasizing that execution is everything.`,
+    desc: `Shared his journey from a ${facts.networkStartAge}-year-old networker to co-founding a ${facts.teamSize}+ member agency, emphasizing that execution is everything.`,
   },
 ];
 
