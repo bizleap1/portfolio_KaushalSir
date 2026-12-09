@@ -8,7 +8,7 @@ const route = findRoute(paths.caseStudies);
 export const CaseStudiesPage = () => (
   <PageShell breadcrumbs={route.breadcrumbs}>
     <header className="mb-20">
-      <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-muted mb-6">Work</span>
+      <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-secondary mb-6">Work</span>
       <h1 className="font-display text-5xl md:text-7xl uppercase leading-[0.95] tracking-wide text-white-primary">
         Digital marketing{' '}
         <span className="block text-gold-primary">Case studies</span>
@@ -40,7 +40,7 @@ export const CaseStudiesPage = () => (
 
             {study.results && study.results.length > 0 && (
               <div className="mb-8">
-                <h3 className="font-sans text-xs uppercase tracking-[0.25em] text-grey-muted mb-4">Results</h3>
+                <h3 className="font-sans text-xs uppercase tracking-[0.25em] text-grey-secondary mb-4">Results</h3>
                 <ul className="list-disc pl-5 space-y-2 font-sans text-base text-white-primary">
                   {study.results.map((r) => (
                     <li key={r}>{r}</li>

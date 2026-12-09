@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { facts, paths, person } from '../data/site.ts';
+import { facts, person } from '../data/site.ts';
+import { timeline } from '../data/timeline.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,6 +25,12 @@ const RevealWords = ({ text, gold }: { text: string; gold: boolean }) => {
     </>
   );
 };
+
+/** The chapters that scroll past on the left while the photo stays put (picked from the About-page timeline). */
+const chapterTitles = ['Modicare', 'Banginwar Marketing', 'Co-founded Bizleap', 'Scaled to', 'Public Speaking', 'AAI', 'Drip!n'];
+const chapters = chapterTitles
+  .map((name) => timeline.find((item) => item.title.includes(name)))
+  .filter((item): item is (typeof timeline)[number] => Boolean(item));
 
 /**
  * Three milestones. `value` is the number that counts up on scroll; the real
@@ -103,7 +110,7 @@ export const About = () => {
         });
       }
 
-      // Label, paragraph and buttons rise in one by one.
+      // Label and paragraph rise in one by one.
       if (copyRef.current) {
         const items = copyRef.current.querySelectorAll<HTMLElement>('[data-rise]');
         gsap.fromTo(
@@ -120,10 +127,9 @@ export const About = () => {
         );
       }
 
-      // Photo: unveils from the top, settles from a slight zoom, then drifts gently as you scroll.
+      // Photo: unveils from the top, settles from a slight zoom, and stays pinned beside the chapters.
       if (photoRef.current) {
         const frame = photoRef.current.querySelector<HTMLElement>('.about-photo-frame');
-        const drift = photoRef.current.querySelector<HTMLElement>('.about-photo-drift');
         const img = photoRef.current.querySelector<HTMLElement>('.about-photo-img');
         const caption = photoRef.current.querySelector<HTMLElement>('.about-photo-caption');
 
@@ -139,19 +145,22 @@ export const About = () => {
           }
         }
 
-        mm.add('(min-width: 768px)', () => {
-          if (!drift) return;
-          gsap.fromTo(
-            drift,
-            { yPercent: -4 },
-            {
-              yPercent: 4,
-              ease: 'none',
-              scrollTrigger: { trigger: photoRef.current, start: 'top bottom', end: 'bottom top', scrub: true },
-            }
-          );
-        });
       }
+
+      // Each chapter rises in as it reaches the reading line.
+      gsap.utils.toArray<HTMLElement>('.about-chapter').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 30 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 82%', once: true },
+          }
+        );
+      });
 
       // Stats: the top line draws across, columns rise, numbers count up from 0.
       if (statsRef.current) {
@@ -203,11 +212,11 @@ export const About = () => {
     <section
       ref={containerRef}
       id="about"
-      className="bg-black-deep text-white-primary relative z-10 overflow-hidden border-t border-white-primary/10 scroll-mt-16 md:scroll-mt-[72px]"
+      className="bg-black-deep text-white-primary relative z-10 overflow-clip border-t border-white-primary/10 scroll-mt-16 md:scroll-mt-[72px]"
       aria-label="About"
     >
       <div className="w-full max-w-[1920px] mx-auto px-6 md:px-16 pt-16 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 lg:pb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           {/* Left: the question people search for, and its answer */}
           <div ref={copyRef} className="lg:col-span-7">
             <p
@@ -239,34 +248,23 @@ export const About = () => {
               also speaks at {facts.institutionsSpoken}+ institutions and mentors young entrepreneurs.
             </p>
 
-            <div data-rise className="flex flex-wrap items-center gap-x-10 gap-y-4">
-              <a
-                href={paths.about}
-                className="group inline-block font-sans text-sm sm:text-base font-medium text-gold-primary py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
-                data-cursor="interactable"
-              >
-                <span className="relative inline-block pb-1">
-                  Read the full profile
-                  <span className="absolute left-0 bottom-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
-                </span>
-              </a>
-              <a
-                href="#contact"
-                className="group inline-block font-sans text-sm sm:text-base font-medium text-white-primary/80 transition-colors duration-300 hover:text-white-primary py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
-                data-cursor="interactable"
-              >
-                <span className="relative inline-block pb-1">
-                  Get in touch
-                  <span className="absolute left-0 bottom-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
-                </span>
-              </a>
-            </div>
+            {/* Chapters: scroll on the left while the photo stays on the right (desktop) */}
+            <ol className="mt-14 sm:mt-20 lg:mt-24 border-l border-gold-primary/30 ml-1">
+              {chapters.map((item) => (
+                <li key={`${item.year}-${item.title}`} className="about-chapter relative pl-7 sm:pl-10 pb-14 sm:pb-20 lg:pb-28 last:pb-0">
+                  <span aria-hidden="true" className="absolute -left-[5px] top-3 h-[9px] w-[9px] rounded-full bg-gold-primary" />
+                  <p className="font-display text-5xl sm:text-6xl text-gold-primary leading-none mb-4">{item.year}</p>
+                  <h3 className="font-display text-xl sm:text-2xl uppercase tracking-wide text-white-primary leading-tight mb-3">{item.title}</h3>
+                  <p className="font-sans max-w-[560px] text-base sm:text-[17px] font-light leading-[1.7] text-white-primary/70">{item.desc}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
           {/* Right: the photo */}
-          <figure ref={photoRef} className="lg:col-span-5 m-0">
+          <figure ref={photoRef} className="lg:col-span-5 m-0 lg:sticky lg:top-28 lg:self-start">
             <div className="about-photo-frame group relative aspect-[11/10] overflow-hidden bg-black-deep">
-              <div className="about-photo-drift absolute inset-x-0 -inset-y-[6%]">
+              <div className="absolute inset-0">
                 <img
                   src="/kaushal-banginwar-profile.webp"
                   width={1035}

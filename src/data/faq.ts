@@ -1,4 +1,4 @@
-import { BIZLEAP_URL, email, facts, person, services, social, summary } from './site.ts';
+import { BIZLEAP_URL, cofounder, email, facts, person, services, social, summary } from './site.ts';
 
 export interface FaqItem {
   q: string;
@@ -17,8 +17,8 @@ export const faq: FaqItem[] = [
   {
     q: 'What is Bizleap?',
     a:
-      `Bizleap (${BIZLEAP_URL.replace('https://', '')}) is a full-service digital marketing and technology agency founded by ` +
-      `${person.name} in ${facts.foundedYear} and headquartered in ${person.city}, ${person.region}. ` +
+      `Bizleap (${BIZLEAP_URL.replace('https://', '')}) is a full-service digital marketing and technology agency co-founded by ` +
+      `${person.name} (Co-Founder & CTO) and ${cofounder.name} (${cofounder.jobTitle}) in ${facts.foundedYear}, headquartered in ${person.city}, ${person.region}. ` +
       `It has a ${facts.teamSize}+ member team and has worked with ${facts.brands}+ brands across ${facts.states.join(', ')}.`,
   },
   {
@@ -39,7 +39,7 @@ export const faq: FaqItem[] = [
     q: 'Which businesses and ventures is Kaushal Banginwar involved in?',
     a:
       `Bizleap (digital marketing agency), Banginwar Marketing (agriculture retail business), AAI (AI software and products), ` +
-      `Aswaad by Vijaye (restaurant venture), Drip!n (café venture) and a Modicare franchise network of ${facts.networkMembers.toLocaleString('en-US')}+ members that he started at age ${facts.networkStartAge}.`,
+      `Aswaad by Vijaya (restaurant venture), Drip!n (café venture) and a Modicare franchise network of ${facts.networkMembers.toLocaleString('en-US')}+ members that he started at age ${facts.networkStartAge}.`,
   },
   {
     q: 'Where has Kaushal Banginwar spoken?',

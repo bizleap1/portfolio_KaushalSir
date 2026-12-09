@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ventures } from '../data/ventures.ts';
+import { paths } from '../data/site.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -128,6 +129,19 @@ export const Ventures = () => {
               </article>
             );
           })}
+        </div>
+
+        <div className="mt-10 md:mt-12">
+          <a
+            href={paths.ventures}
+            data-cursor="interactable"
+            className="group inline-block py-3 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
+          >
+            <span className="relative inline-block pb-1">
+              View all ventures
+              <span className="absolute bottom-0 left-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
+            </span>
+          </a>
         </div>
       </div>
     </section>

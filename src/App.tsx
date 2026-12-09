@@ -2,6 +2,7 @@ import { Home } from './pages/Home';
 import { AboutPage } from './pages/AboutPage';
 import { SpeakingPage } from './pages/SpeakingPage';
 import { CaseStudiesPage } from './pages/CaseStudiesPage';
+import { VenturesPage } from './pages/VenturesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { findRoute } from './seo/routes.ts';
 
@@ -17,6 +18,8 @@ function App({ path = '/' }: { path?: string }) {
       return <SpeakingPage />;
     case 'case-studies':
       return <CaseStudiesPage />;
+    case 'ventures':
+      return <VenturesPage />;
     case 'not-found':
       return <NotFoundPage />;
     default:

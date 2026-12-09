@@ -14,14 +14,8 @@ interface NavbarProps {
   introDelay?: number;
 }
 
-const MOBILE_NAV_ITEMS = [
-  { name: 'K.B', href: '/' },
-  { name: 'ABOUT', href: '#about' },
-  { name: 'MY WORK', href: '#work' },
-  { name: 'CASE STUDY', href: paths.caseStudies },
-  { name: 'EVENTS', href: '#events' },
-  { name: 'VENTURES', href: '/#ventures' },
-] as const;
+// Mobile menu uses exactly the same links as the desktop navbar (Home first), so both always agree.
+const MOBILE_NAV_ITEMS: readonly NavItem[] = [{ name: 'K.B', href: paths.home }, ...sharedNav];
 
 export const Navbar = ({
   currentPath,
@@ -168,41 +162,21 @@ export const Navbar = ({
     }
   }, []);
 
-  const isMobileItemActive = (itemHref: string, itemName: string) => {
-    if (itemName === 'K.B') {
-      return activeHref === '/';
-    }
-    if (itemName === 'ABOUT') {
-      return activeHref === paths.about;
-    }
-    if (itemName === 'MY WORK' || itemName === 'CASE STUDY') {
-      return activeHref === paths.caseStudies;
-    }
-    if (itemName === 'EVENTS') {
-      return activeHref === paths.speaking;
-    }
-    if (itemName === 'VENTURES') {
-      return false;
-    }
-    return activeHref === itemHref;
-  };
+  const isMobileItemActive = (itemHref: string) => activeHref === itemHref;
 
   return (
     <>
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-center ${
-          prefersReducedMotion ? 'transition-none' : 'transition-all duration-200 ease-out motion-reduce:transition-none'
-        } ${
-          isScrolled && !isMobileMenuOpen
+        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-center ${prefersReducedMotion ? 'transition-none' : 'transition-all duration-200 ease-out motion-reduce:transition-none'
+          } ${isScrolled && !isMobileMenuOpen
             ? 'h-14 md:h-[60px] py-2 md:py-2.5'
             : 'h-16 md:h-[72px] py-3.5 md:py-4'
-        } ${
-          isHeroTransparent
+          } ${isHeroTransparent
             ? 'bg-transparent border-b border-transparent shadow-none'
             : isScrolled || isMobileMenuOpen
-            ? 'bg-black-deep/95 backdrop-blur-md border-b border-white-primary/10 shadow-sm'
-            : 'bg-black-deep/90 backdrop-blur-sm border-b border-white-primary/10'
-        }`}
+              ? 'bg-black-deep/95 backdrop-blur-md border-b border-white-primary/10 shadow-sm'
+              : 'bg-black-deep/90 backdrop-blur-sm border-b border-white-primary/10'
+          }`}
         initial={prefersReducedMotion ? { y: 0, opacity: 1 } : { y: -15, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut', delay: introDelay }}
@@ -233,17 +207,15 @@ export const Navbar = ({
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative font-sans text-[13px] md:text-[14px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 py-1 ${
-                    isActive ? 'text-gold-primary' : 'text-white-primary/80 hover:text-gold-primary'
-                  } focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm`}
+                  className={`group relative font-sans text-[13px] md:text-[14px] font-medium uppercase tracking-[0.16em] transition-colors duration-200 py-1 ${isActive ? 'text-gold-primary' : 'text-white-primary/80 hover:text-gold-primary'
+                    } focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm`}
                   data-cursor="interactable"
                 >
                   {item.name}
                   {/* Restrained Gold Hover & Active Underline */}
                   <span
-                    className={`absolute -bottom-1 left-0 h-[1.5px] bg-gold-primary transition-all duration-200 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`}
+                    className={`absolute -bottom-1 left-0 h-[1.5px] bg-gold-primary transition-all duration-200 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
                   />
                 </a>
               );
@@ -261,14 +233,12 @@ export const Navbar = ({
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             <span
-              className={`h-[1.5px] bg-current transition-all duration-300 ease-in-out ${
-                isMobileMenuOpen ? 'w-5 rotate-45 translate-y-[3.5px]' : 'w-5'
-              }`}
+              className={`h-[1.5px] bg-current transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'w-5 rotate-45 translate-y-[3.5px]' : 'w-5'
+                }`}
             />
             <span
-              className={`h-[1.5px] bg-current transition-all duration-300 ease-in-out ${
-                isMobileMenuOpen ? 'w-5 -rotate-45 -translate-y-[4px]' : 'w-3.5'
-              }`}
+              className={`h-[1.5px] bg-current transition-all duration-300 ease-in-out ${isMobileMenuOpen ? 'w-5 -rotate-45 -translate-y-[4px]' : 'w-3.5'
+                }`}
             />
           </button>
         </div>
@@ -316,18 +286,17 @@ export const Navbar = ({
               className="flex flex-col items-center gap-7 sm:gap-8"
             >
               {MOBILE_NAV_ITEMS.map((item, i) => {
-                const isActive = isMobileItemActive(item.href, item.name);
+                const isActive = isMobileItemActive(item.href);
                 return (
                   <motion.a
                     key={item.name}
                     href={item.href}
                     ref={i === 0 ? firstMenuLinkRef : undefined}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`font-display text-3xl sm:text-4xl uppercase tracking-widest transition-colors duration-200 ${
-                      isActive
+                    className={`font-display text-3xl sm:text-4xl uppercase tracking-widest transition-colors duration-200 ${isActive
                         ? 'text-gold-primary'
                         : 'text-white-primary hover:text-gold-primary'
-                    } focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm`}
+                      } focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm`}
                     onClick={(e) => {
                       setIsMobileMenuOpen(false);
                       if (item.name === 'K.B') {

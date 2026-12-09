@@ -10,7 +10,7 @@ export const PageShell = ({ children, breadcrumbs = [] }: { children: ReactNode;
     <main id="main" className="pt-36 md:pt-44 pb-28 px-6 md:px-16">
       <div className="max-w-5xl mx-auto">
         {breadcrumbs.length > 1 && (
-          <nav aria-label="Breadcrumb" className="mb-12 font-sans text-[11px] uppercase tracking-[0.25em] text-grey-muted">
+          <nav aria-label="Breadcrumb" className="mb-12 font-sans text-[11px] uppercase tracking-[0.25em] text-grey-secondary">
             <ol className="flex flex-wrap items-center gap-3">
               {breadcrumbs.map((crumb, i) => {
                 const last = i === breadcrumbs.length - 1;
@@ -37,7 +37,7 @@ export const PageShell = ({ children, breadcrumbs = [] }: { children: ReactNode;
 
 export const SectionHeading = ({ eyebrow, id, children }: { eyebrow: string; id: string; children: ReactNode }) => (
   <div className="mb-10">
-    <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-muted mb-4">{eyebrow}</span>
+    <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-secondary mb-4">{eyebrow}</span>
     <h2 id={id} className="font-display text-4xl md:text-5xl uppercase tracking-wide text-white-primary leading-none">
       {children}
     </h2>

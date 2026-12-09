@@ -319,10 +319,14 @@ export const WorkAndCaseStudies = () => {
               />
               <div
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-black-deep/85 to-transparent"
+              />
+              <div
+                aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black-deep/90 to-transparent"
               />
               <div className="relative z-10 flex h-full flex-col justify-between p-5">
-                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary">{study.category}</span>
+                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">{study.category}</span>
                 <div>
                   <h3 className="mb-2 font-display normal-case tracking-normal text-[22px] sm:text-[26px] leading-tight text-white-primary transition-colors duration-300 group-hover:text-gold-primary">
                     {study.title}
@@ -361,10 +365,14 @@ export const WorkAndCaseStudies = () => {
               />
               <div
                 aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-black-deep/85 to-transparent"
+              />
+              <div
+                aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-black-deep/90 to-transparent"
               />
               <div className="relative z-10 flex h-full flex-col justify-between p-5 md:p-7">
-                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary">{study.category}</span>
+                <span className="font-sans text-[10px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">{study.category}</span>
                 <div>
                   <h3 className="mb-2 font-display normal-case tracking-normal text-lg leading-tight text-white-primary transition-colors duration-500 group-hover:text-gold-primary md:text-2xl">
                     {study.title}

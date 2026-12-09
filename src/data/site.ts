@@ -32,7 +32,13 @@ export const person = {
   },
 };
 
-export const email = 'kaushalbanginwar@gmail.com';
+/** The other Bizleap co-founder. Used in structured data and the FAQ so the founding story is stated accurately. */
+export const cofounder = {
+  name: 'Akshat Soni',
+  jobTitle: 'Co-Founder & CEO',
+} as const;
+
+export const email = 'kaushal@bizleap.in';
 export const phone = '+91 812 812 1004';
 export const phoneHref = 'tel:+918128121004';
 
@@ -40,6 +46,8 @@ export const social = {
   linkedin: 'https://www.linkedin.com/in/kaushalbanginwar/',
   instagram: 'https://www.instagram.com/kaushalbanginwar.in/',
   bizleap: BIZLEAP_URL + '/',
+  /** Bizleap's own LinkedIn company page (used as the organisation's sameAs, not the person's). */
+  bizleapLinkedin: 'https://www.linkedin.com/company/bizleapinc',
 } as const;
 
 /** Profiles that are the same person — used for JSON-LD `sameAs` and `rel="me"` links. */
@@ -52,7 +60,7 @@ export const facts = {
   teamSize: 35,
   brands: 350,
   institutionsSpoken: 15,
-  networkStartAge: 15,
+  networkStartAge: 13,
   networkMembers: 2000,
   states: ['Maharashtra', 'Gujarat', 'Delhi', 'Karnataka', 'West Bengal'],
 } as const;
@@ -89,7 +97,7 @@ export const summary = {
   long:
     `Kaushal Banginwar is an entrepreneur from Nagpur, Maharashtra, India, and the co-founder & CTO of Bizleap, ` +
     `a full-service digital marketing and technology agency. He began in network marketing at ${facts.networkStartAge}, ` +
-    `founded Bizleap in ${facts.foundedYear}, and now leads a team of ${facts.teamSize}+ professionals who have worked with ` +
+    `co-founded Bizleap with ${cofounder.name} in ${facts.foundedYear}, and now leads a team of ${facts.teamSize}+ professionals who have worked with ` +
     `${facts.brands}+ brands across ${facts.states.length} Indian states. He is also a public speaker at ${facts.institutionsSpoken}+ ` +
     `institutions and a mentor to young entrepreneurs.`,
 };
@@ -99,6 +107,7 @@ export const paths = {
   home: '/',
   about: '/about/',
   speaking: '/speaking/',
+  ventures: '/ventures/',
   caseStudies: '/case-studies/',
 } as const;
 

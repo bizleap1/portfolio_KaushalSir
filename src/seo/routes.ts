@@ -1,6 +1,6 @@
 import { facts, paths, person, summary } from '../data/site.ts';
 
-export type RouteKind = 'home' | 'about' | 'speaking' | 'case-studies' | 'not-found';
+export type RouteKind = 'home' | 'about' | 'speaking' | 'case-studies' | 'ventures' | 'not-found';
 
 export interface Crumb {
   name: string;
@@ -69,13 +69,26 @@ export const routes: Route[] = [
     path: paths.caseStudies,
     title: `Digital Marketing Case Studies | ${person.name}, ${person.company}`,
     description:
-      `Digital marketing case studies by ${person.name} and ${person.company}: B2B LinkedIn, healthcare video, ` +
-      `hospitality SEO and automotive social media.`,
+      `Digital marketing case studies by ${person.name} and ${person.company}: B2B LinkedIn, hotel brand strategy, ` +
+      `workwear fashion and education marketing.`,
     ogType: 'website',
     indexable: true,
     changefreq: 'monthly',
     priority: 0.8,
     breadcrumbs: [home, { name: 'Case Studies', path: paths.caseStudies }],
+  },
+  {
+    kind: 'ventures',
+    path: paths.ventures,
+    title: `Ventures by ${person.name} | ${person.company}, AAI & More`,
+    description:
+      `The businesses ${person.name} builds and leads: ${person.company}, Banginwar Marketing, AAI, Aswaad by Vijaya, ` +
+      `Drip!n and a Modicare network of ${facts.networkMembers.toLocaleString('en-US')}+ members.`,
+    ogType: 'website',
+    indexable: true,
+    changefreq: 'monthly',
+    priority: 0.8,
+    breadcrumbs: [home, { name: 'Ventures', path: paths.ventures }],
   },
   {
     kind: 'not-found',

@@ -15,7 +15,7 @@ export const sharedNav: NavItem[] = [
   { name: 'About', href: paths.about },
   { name: 'Work', href: paths.caseStudies },
   { name: 'Speaking', href: paths.speaking },
-  { name: 'Ventures', href: '/#ventures' },
+  { name: 'Ventures', href: paths.ventures },
   { name: 'Contact', href: '/#contact' },
 ];
 

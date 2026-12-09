@@ -5,22 +5,37 @@
   html {
     scroll-padding-top: 64px;
   }
+
   @media (min-width: 768px) {
     html {
       scroll-padding-top: 72px;
     }
   }
 
-  html, body {
+  html,
+  body {
     background-color: #050505;
     color: #F5F3EE;
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* html clips sideways overflow; body uses clip (not hidden) so position: sticky keeps working inside the page. */
+  html {
     overflow-x: hidden;
   }
-  
-  h1, h2, h3, h4, h5, h6 {
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Anton', sans-serif;
     letter-spacing: 0.025em;
     text-transform: uppercase;
@@ -33,7 +48,7 @@
   .font-bebas {
     font-family: 'Bebas Neue', sans-serif;
   }
-  
+
   .font-oswald {
     font-family: 'Oswald', sans-serif;
   }
@@ -55,7 +70,7 @@
     -webkit-text-stroke: 1px rgba(248, 248, 245, 0.2);
     color: transparent;
   }
-  
+
   .text-outline-gold {
     -webkit-text-stroke: 1px #D8A928;
     color: transparent;
@@ -68,7 +83,8 @@
 }
 
 /* Lenis Recommended CSS */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -92,6 +108,7 @@ html.lenis, html.lenis body {
 ::-webkit-scrollbar {
   display: none;
 }
+
 * {
   -ms-overflow-style: none;
   scrollbar-width: none;

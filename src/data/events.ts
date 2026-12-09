@@ -30,11 +30,25 @@ export const events: SpeakingEvent[] = [
     topic: 'Youth Leadership & Business Execution',
     desc: `Shared his journey from a ${facts.networkStartAge}-year-old networker to co-founding a ${facts.teamSize}+ member agency, emphasizing that execution is everything.`,
   },
+  {
+    id: 4,
+    title: 'Cummins College of Engineering',
+    role: 'Guest Speaker',
+    topic: 'Digital Marketing & Career Growth',
+    desc: 'Spoke to engineering students about digital marketing, building a personal brand and turning early skills into a career.',
+  },
+  {
+    id: 5,
+    title: 'Yeshwantrao Chavan College of Engineering',
+    role: 'Guest Speaker',
+    topic: 'Digital Marketing & Entrepreneurship',
+    desc: 'Shared practical lessons from building Bizleap with students interested in starting their own ventures.',
+  },
 ];
 
 export const speakingPhoto = {
   src: '/kaushal-banginwar-speaking.webp',
-  width: 1200,
-  height: 901,
-  alt: 'Kaushal Banginwar delivering a talk at a podium, wearing a black suit and tie',
+  width: 960,
+  height: 1280,
+  alt: 'Kaushal Banginwar speaking with a microphone at the Empulse Business Hackathon, wearing a black suit and tie',
 };

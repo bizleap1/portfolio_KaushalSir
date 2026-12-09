@@ -182,7 +182,7 @@ export const Events = () => {
                   height={speakingPhoto.height}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-[center_20%] brightness-[1.06] contrast-[1.05]"
+                  className="w-full h-full object-cover object-[center_35%] brightness-[1.06] contrast-[1.05]"
                 />
               </div>
               <figcaption className="mt-3 font-sans text-[11px] uppercase tracking-wider text-grey-secondary">
@@ -235,7 +235,7 @@ export const Events = () => {
           {/* Right Column (45%): desktop photograph with light parallax */}
           <div className="hidden lg:block lg:col-span-5">
             <figure ref={desktopImageWrapRef} className="m-0">
-              <div className="group relative w-full aspect-[4/5] max-h-[620px] overflow-hidden bg-black-secondary">
+              <div className="group relative w-full aspect-[3/4] overflow-hidden bg-black-secondary">
                 <img
                   ref={desktopImageRef}
                   src={speakingPhoto.src}
@@ -244,7 +244,7 @@ export const Events = () => {
                   height={speakingPhoto.height}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-[112%] -mt-[6%] object-cover object-[center_20%] brightness-[1.06] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
+                  className="w-full h-[112%] -mt-[6%] object-cover object-[center_35%] brightness-[1.06] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
                 />
               </div>
               <figcaption className="mt-3.5 font-sans text-[11px] uppercase tracking-wider text-grey-secondary">

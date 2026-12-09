@@ -9,7 +9,7 @@ export const SpeakingPage = () => (
   <PageShell breadcrumbs={route.breadcrumbs}>
     <header className="mb-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
       <div className="lg:col-span-7">
-        <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-muted mb-6">Speaking</span>
+        <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-secondary mb-6">Speaking</span>
         <h1 className="font-display text-5xl md:text-7xl uppercase leading-[0.95] tracking-wide text-white-primary">
           {person.name}{' '}
           <span className="block text-gold-primary">Public speaker</span>
@@ -27,7 +27,7 @@ export const SpeakingPage = () => (
           width={speakingPhoto.width}
           height={speakingPhoto.height}
           decoding="async"
-          className="w-full h-auto aspect-[4/5] object-cover"
+          className="w-full h-auto aspect-[3/4] object-cover"
         />
       </div>
     </header>

@@ -1,14 +1,17 @@
 import { caseStudies } from '../data/caseStudies.ts';
 import { faq } from '../data/faq.ts';
+import { ventures } from '../data/ventures.ts';
 import {
   BIZLEAP_URL,
   SITE_URL,
   absoluteUrl,
+  cofounder,
   facts,
   images,
   knowsAbout,
   person,
   sameAs,
+  social,
   summary,
 } from '../data/site.ts';
 import type { Route } from './routes.ts';
@@ -60,9 +63,13 @@ export function organizationNode(): Json {
     url: `${BIZLEAP_URL}/`,
     description:
       `${person.company} is a full-service digital marketing and technology agency in ${person.city}, ${person.region}, ` +
-      `founded by ${person.name} in ${facts.foundedYear}.`,
+      `co-founded by ${person.name} and ${cofounder.name} in ${facts.foundedYear}.`,
     foundingDate: String(facts.foundedYear),
-    founder: { '@id': PERSON_ID },
+    founder: [
+      { '@id': PERSON_ID },
+      { '@type': 'Person', '@id': `${BIZLEAP_URL}/#${cofounder.name.toLowerCase().replace(/\s+/g, '-')}`, name: cofounder.name, jobTitle: cofounder.jobTitle },
+    ],
+    sameAs: [social.bizleapLinkedin],
     address,
     areaServed: facts.states.map((name) => ({ '@type': 'AdministrativeArea', name })),
     numberOfEmployees: { '@type': 'QuantitativeValue', minValue: facts.teamSize },
@@ -109,6 +116,20 @@ function pageNode(route: Route, pageUrl: string, buildDate: string): Json {
             position: i + 1,
             name: c.title,
             url: `${pageUrl}#${c.slug}`,
+          })),
+        },
+      };
+    case 'ventures':
+      return {
+        '@type': 'CollectionPage',
+        ...base,
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: ventures.map((v, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: `${v.title} – ${v.type}`,
+            url: `${pageUrl}#${v.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`,
           })),
         },
       };

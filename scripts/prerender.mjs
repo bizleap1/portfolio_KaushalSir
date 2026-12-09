@@ -12,7 +12,7 @@
  *   3. Writes dist/sitemap.xml and dist/404.html.
  *
  * Safety: if anything here fails the build still succeeds and the site simply behaves like the
- * old single-page app (a loud warning is printed). Set SEO_STRICT=1 (e.g. in CI) to fail the build instead.
+ * old single-page app (a loud warning is printed) — only when SEO_STRICT=0 is set. By default the build fails instead.
  */
 import { build } from 'vite';
 import { existsSync } from 'node:fs';
@@ -23,7 +23,9 @@ import { pathToFileURL } from 'node:url';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
-const strict = process.env.SEO_STRICT === '1';
+// Strict by default: if prerendering fails the build FAILS, so a broken (empty-page) site never gets deployed.
+// Set SEO_STRICT=0 only if you knowingly want the plain single-page fallback.
+const strict = process.env.SEO_STRICT !== '0';
 const buildDate = new Date().toISOString().slice(0, 10);
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const warnings = [];
@@ -102,6 +104,6 @@ try {
   console.error('[seo] Search engines will see an empty page until this is fixed.');
   console.error('[seo] Reason:', err && err.stack ? err.stack : err);
   console.error('='.repeat(72) + '\n');
-  await rm(ssrDir, { recursive: true, force: true }).catch(() => {});
+  await rm(ssrDir, { recursive: true, force: true }).catch(() => { });
   process.exit(strict ? 1 : 0);
 }

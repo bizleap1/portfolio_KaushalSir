@@ -8,7 +8,7 @@ export const Footer = () => {
     { name: 'About', href: paths.about },
     { name: 'Work', href: paths.caseStudies },
     { name: 'Speaking', href: paths.speaking },
-    { name: 'Ventures', href: '/#ventures' },
+    { name: 'Ventures', href: paths.ventures },
     { name: 'Contact', href: '/#contact' },
   ];
 
@@ -76,8 +76,9 @@ export const Footer = () => {
           ))}
           <a
             href={social.bizleap}
-            rel="me noopener"
-            className="font-sans text-xs font-semibold uppercase tracking-widest text-grey-muted hover:text-gold-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm py-1"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="font-sans text-xs font-semibold uppercase tracking-widest text-grey-secondary hover:text-gold-primary transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold-primary rounded-sm py-1"
             data-cursor="interactable"
           >
             Bizleap ↗

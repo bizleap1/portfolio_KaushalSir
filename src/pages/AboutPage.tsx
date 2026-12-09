@@ -90,7 +90,7 @@ export const AboutPage = () => {
   return (
     <PageShell breadcrumbs={route.breadcrumbs}>
       <header className="mb-20">
-        <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-muted mb-6">About</span>
+        <span className="block font-sans text-xs uppercase tracking-[0.3em] text-grey-secondary mb-6">About</span>
         <h1 className="font-display text-5xl md:text-7xl xl:text-[84px] uppercase leading-[0.95] tracking-wide text-white-primary">
           {person.name}{' '}
           <span className="block text-gold-primary">{person.jobTitle} of {person.company}</span>
@@ -105,7 +105,7 @@ export const AboutPage = () => {
         <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-white-primary/10">
           {quickFacts.map((f) => (
             <div key={f.label} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 py-5 border-b border-white-primary/10">
-              <dt className="sm:w-40 shrink-0 font-sans text-[11px] uppercase tracking-[0.25em] text-grey-muted">{f.label}</dt>
+              <dt className="sm:w-40 shrink-0 font-sans text-[11px] uppercase tracking-[0.25em] text-grey-secondary">{f.label}</dt>
               <dd className="font-sans text-base text-white-primary">{f.value}</dd>
             </div>
           ))}
@@ -206,12 +206,23 @@ export const AboutPage = () => {
 
       <section aria-labelledby="faq" className="mb-24">
         <SectionHeading eyebrow="Quick answers" id="faq">Frequently asked questions</SectionHeading>
-        <div className="space-y-10">
+        <div className="border-t border-white-primary/15">
           {faq.map((item) => (
-            <div key={item.q}>
-              <h3 className="font-display text-2xl uppercase tracking-wide text-white-primary mb-3 leading-tight">{item.q}</h3>
-              <p className="font-sans text-base font-light leading-relaxed text-grey-secondary max-w-3xl">{item.a}</p>
-            </div>
+            <details key={item.q} className="group border-b border-white-primary/15">
+              <summary
+                className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 outline-none focus-visible:ring-2 focus-visible:ring-gold-primary [&::-webkit-details-marker]:hidden"
+                data-cursor="interactable"
+              >
+                <h3 className="font-display text-xl md:text-2xl uppercase tracking-wide text-white-primary leading-tight transition-colors duration-300 group-hover:text-gold-primary group-open:text-gold-primary">
+                  {item.q}
+                </h3>
+                <span aria-hidden="true" className="relative h-5 w-5 shrink-0">
+                  <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gold-primary" />
+                  <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gold-primary transition-transform duration-300 group-open:scale-y-0" />
+                </span>
+              </summary>
+              <p className="pb-7 pr-10 font-sans text-base font-light leading-relaxed text-grey-secondary max-w-3xl">{item.a}</p>
+            </details>
           ))}
         </div>
       </section>
