@@ -134,7 +134,9 @@ export const Navbar = ({
         const hash = href.startsWith('/#') ? href.slice(1) : href;
         const isHome = typeof window !== 'undefined' && normalizePath(window.location.pathname) === '/';
 
-        if (isHome) {
+        const targetOnThisPage = typeof document !== 'undefined' && Boolean(document.querySelector(hash));
+
+        if (isHome || targetOnThisPage) {
           e.preventDefault();
           if (window.location.hash !== hash) {
             window.history.pushState(null, '', hash);

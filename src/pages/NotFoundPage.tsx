@@ -2,7 +2,7 @@ import { PageShell } from './PageShell';
 import { paths, person } from '../data/site.ts';
 
 export const NotFoundPage = () => (
-  <PageShell>
+  <PageShell showContact={false}>
     <h1 className="font-display text-5xl md:text-7xl uppercase leading-[0.95] tracking-wide text-white-primary">
       Page not found
     </h1>

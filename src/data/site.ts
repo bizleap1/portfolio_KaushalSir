@@ -41,6 +41,8 @@ export const cofounder = {
 export const email = 'kaushal@bizleap.in';
 export const phone = '+91 812 812 1004';
 export const phoneHref = 'tel:+918128121004';
+/** WhatsApp number for click-to-chat links (country code, no plus or spaces). */
+export const whatsappNumber = '918128121004';
 
 export const social = {
   linkedin: 'https://www.linkedin.com/in/kaushalbanginwar/',

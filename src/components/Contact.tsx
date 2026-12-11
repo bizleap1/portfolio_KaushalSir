@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { email, phone, phoneHref, social } from '../data/site.ts';
+import { ContactFlow } from './ContactFlow.tsx';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,19 +67,10 @@ export const Contact = () => {
           {/* Left Column */}
           <div className="flex flex-col items-start justify-start h-full py-2">
             <p className="font-sans text-base md:text-lg font-light text-grey-secondary mb-10 md:mb-12 leading-relaxed max-w-md">
-              A brand to grow, a website to build, or a session for your students? Tell me what you are working on and I will get back to you.
+              A brand to grow, a website to build, or a session for your students? Answer three quick questions and I will reply on WhatsApp.
             </p>
 
-            <a
-              href={`mailto:${email}`}
-              data-cursor="interactable"
-              className="group inline-block py-3 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold-primary outline-none focus-visible:ring-2 focus-visible:ring-gold-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black-deep"
-            >
-              <span className="relative inline-block pb-1">
-                Start a project
-                <span className="absolute bottom-0 left-0 h-px w-0 bg-gold-primary transition-all duration-300 ease-out group-hover:w-full group-focus-visible:w-full" />
-              </span>
-            </a>
+            <ContactFlow />
           </div>
 
           {/* Right Column */}

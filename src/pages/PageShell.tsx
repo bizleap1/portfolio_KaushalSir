@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { Contact } from '../components/Contact';
 import type { Crumb } from '../seo/routes.ts';
 
 /** Shared layout for the inner pages: header, visible breadcrumb, content column, footer. */
-export const PageShell = ({ children, breadcrumbs = [] }: { children: ReactNode; breadcrumbs?: Crumb[] }) => (
+export const PageShell = ({ children, breadcrumbs = [], showContact = true }: { children: ReactNode; breadcrumbs?: Crumb[]; showContact?: boolean }) => (
   <div className="relative min-h-screen bg-black-deep text-white-primary">
     <Navbar />
     <main id="main" className="pt-36 md:pt-44 pb-28 px-6 md:px-16">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-[1920px] mx-auto">
         {breadcrumbs.length > 1 && (
           <nav aria-label="Breadcrumb" className="mb-12 font-sans text-[11px] uppercase tracking-[0.25em] text-grey-secondary">
             <ol className="flex flex-wrap items-center gap-3">
@@ -31,6 +32,11 @@ export const PageShell = ({ children, breadcrumbs = [] }: { children: ReactNode;
         {children}
       </div>
     </main>
+    {showContact && (
+      <div className="border-t border-white-primary/10 pt-12 md:px-4 md:pt-16">
+        <Contact />
+      </div>
+    )}
     <Footer />
   </div>
 );

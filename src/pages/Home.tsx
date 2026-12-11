@@ -21,6 +21,9 @@ export const Home = () => {
     return true;
   });
 
+  // The hero starts building itself while the opening overlay is still melting away.
+  const [revealed, setRevealed] = useState(!loading);
+
   // Initialize Lenis smooth scrolling
   useSmoothScroll();
 
@@ -70,14 +73,22 @@ export const Home = () => {
 
   return (
     <>
-      {loading && <Loader onComplete={() => setLoading(false)} />}
+      {loading && (
+        <Loader
+          onReveal={() => setRevealed(true)}
+          onComplete={() => {
+            setRevealed(true);
+            setLoading(false);
+          }}
+        />
+      )}
 
       {/* Navbar is immediately available at the top for interaction */}
       <Navbar currentPath="/" />
 
-      <div className={`relative transition-opacity duration-700 bg-black-deep ${loading ? 'opacity-0' : 'opacity-100'}`}>
+      <div data-home-content className={`relative transition-opacity duration-700 bg-black-deep ${revealed ? 'opacity-100' : 'opacity-0'}`}>
         <main className="relative bg-black-deep">
-          <Hero isReady={!loading} />
+          <Hero isReady={revealed} />
           <div className="relative z-10 w-full bg-black-deep">
             <About />
             <WorkAndCaseStudies />
