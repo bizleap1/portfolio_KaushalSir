@@ -23,7 +23,7 @@ export const Loader = ({ onReveal, onComplete }: LoaderProps) => {
     return playPreloader(rootRef.current, {
       first: 'KAUSHAL',
       second: 'BANGINWAR',
-      subline: 'Co-Founder & CTO',
+      subline: 'Co-Founder & CTO, Bizleap',
       onReveal: () => revealRef.current(),
       onDone: () => completeRef.current(),
     });
